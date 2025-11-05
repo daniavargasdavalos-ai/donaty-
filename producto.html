@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Wood - Producto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="header">
+        <img src="img/logo.jpg" alt="Logo Fine Wood" class="header__logo">
+    </header>
+
+    <nav class="navegacion">
+        <a href="index.html" class="navegacion_enlace">Tienda</a>
+        <a href="producto.html" class="navegacion_enlace navegacion_enlace--activo">Producto</a>
+        <a href="nosotros.html" class="navegacion_enlace">Nosotros</a>
+    </nav>
+
+    <main class="contenedor">
+        <h1>Producto Seleccionado</h1>
+        <div class="producto-container">
+            <div class="producto-imagen">
+                <img id="imagenProducto" src="img/1.jpg" alt="Producto">
+            </div>
+            <div class="producto-info">
+                <h2 id="nombreProducto">Selecciona un producto</h2>
+                <p id="descripcionProducto">Elige un mueble desde la tienda para ver los detalles aquí.</p>
+                <form class="formulario">
+                    <select class="formulario_campo" required>
+                        <option disabled selected>-- Seleccionar Material --</option>
+                        <option>Madera Natural</option>
+                        <option>Madera Oscura</option>
+                        <option>Madera Clara</option>
+                        <option>Roble</option>
+                    </select>
+                    <input class="formulario_campo" type="number" placeholder="Cantidad" min="1" value="1" required>
+                    <input class="formulario_submit" type="submit" value="Agregar al Carrito">
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Fine Wood - Todos los derechos reservados 2025</p>
+    </footer>
+
+    <script>
+        // Recuperar producto del localStorage
+        const producto = JSON.parse(localStorage.getItem('productoSeleccionado'));
+        if (producto) {
+            document.getElementById('imagenProducto').src = producto.imagen;
+            document.getElementById('nombreProducto').textContent = producto.nombre;
+            document.getElementById('descripcionProducto').textContent = producto.descripcion;
+        }
+
+        // Manejo del formulario
+        document.querySelector('.formulario').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const material = this.querySelector('select').value;
+            const cantidad = this.querySelector('input[type="number"]').value;
+            
+            if (material === '-- Seleccionar Material --') {
+                alert('Por favor selecciona un material');
+                return;
+            }
+
+            alert(`¡Producto agregado al carrito!\n\nProducto: ${producto.nombre}\nMaterial: ${material}\nCantidad: ${cantidad}`);
+            
+            // Redirigir a WhatsApp con el pedido
+            const mensaje = `Hola, me interesa comprar:\n\n*${producto.nombre}*\nMaterial: ${material}\nCantidad: ${cantidad}`;
+            const url = `https://wa.me/59171303516?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        });
+    </script>
+
+</body>
+</html>

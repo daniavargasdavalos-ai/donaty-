@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Fine Wood</title>
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .redes-sociales {
+            background: var(--blanco);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .redes-sociales h3 {
+            margin-bottom: 2rem;
+        }
+
+        .redes-sociales p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .iconos-redes {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .icono-red {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .icono-red:hover {
+            transform: scale(1.1);
+        }
+
+        .circulo-red {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            overflow: hidden;
+            background: var(--gris);
+            border: 3px solid #ddd;
+        }
+
+        .circulo-red img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .instagram {
+            border-color: #E1306C;
+        }
+
+        .facebook {
+            border-color: #1877F2;
+        }
+
+        .tiktok {
+            border-color: #000000;
+        }
+
+        .nombre-red {
+            font-family: var(--fuentePrincipal);
+            font-size: 1.2rem;
+            color: var(--negro);
+        }
+
+        @media (max-width: 768px) {
+            .iconos-redes {
+                gap: 1.5rem;
+            }
+
+            .circulo-red {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <img src="img/logo.jpg" alt="Logo Fine Wood" class="header__logo">
+    </header>
+
+    <nav class="navegacion">
+        <a href="index.html" class="navegacion_enlace">Tienda</a>
+        <a href="producto.html" class="navegacion_enlace">Producto</a>
+        <a href="nosotros.html" class="navegacion_enlace navegacion_enlace--activo">Nosotros</a>
+    </nav>
+
+    <main class="contenedor">
+        <h1>Sobre Nosotros</h1>
+
+        <section class="seccion-sobre-nosotros">
+            <div class="contenido-texto">
+                <h2>Nuestra Historia</h2>
+                <p>Fine Wood nació con la pasión de crear muebles únicos, elaborados con madera de la más alta calidad y diseños que combinan elegancia, funcionalidad y durabilidad. Nuestro objetivo es transformar cada espacio en un lugar acogedor y lleno de estilo.</p>
+                <p>Con años de experiencia en carpintería y diseño de interiores, nos hemos convertido en referentes en la fabricación de muebles artesanales. Cada pieza es creada con dedicación y amor por el oficio, pensando en las necesidades de nuestros clientes.</p>
+            </div>
+            <img src="img/nosotros.jpg" alt="Taller Fine Wood" class="imagen-nosotros">
+        </section>
+
+        <div class="caja-valores">
+            <h3>Nuestros Valores</h3>
+            <ul class="lista-valores">
+                <li>🪵 Calidad en cada detalle y acabado</li>
+                <li>🎨 Diseños únicos y personalizados</li>
+                <li>💪 Durabilidad y resistencia garantizada</li>
+                <li>🤝 Compromiso con nuestros clientes</li>
+                <li>🌳 Respeto por el medio ambiente</li>
+                <li>✨ Artesanía y tradición en cada mueble</li>
+            </ul>
+        </div>
+
+        <section class="redes-sociales">
+            <h3>Síguenos en Redes Sociales</h3>
+            <p>Mantente al día con nuestras últimas creaciones y ofertas especiales</p>
+            <div class="iconos-redes">
+                <a href="https://www.instagram.com/tu_usuario" target="_blank" class="icono-red">
+                    <div class="circulo-red instagram">
+                        <img src="img/instagram.jpg" alt="Instagram">
+                    </div>
+                    <span class="nombre-red">Instagram</span>
+                </a>
+                <a href="https://www.facebook.com/tu_pagina" target="_blank" class="icono-red">
+                    <div class="circulo-red facebook">
+                        <img src="img/facebook.jpg" alt="Facebook">
+                    </div>
+                    <span class="nombre-red">Facebook</span>
+                </a>
+                <a href="https://www.tiktok.com/@tu_usuario" target="_blank" class="icono-red">
+                    <div class="circulo-red tiktok">
+                        <img src="img/tiktok.jpg" alt="TikTok">
+                    </div>
+                    <span class="nombre-red">TikTok</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="seccion-contacto">
+            <h3>¿Tienes alguna pregunta?</h3>
+            <p>Estamos listos para atenderte. Puedes hacer tus consultas o pedidos por WhatsApp.</p>
+            <a href="https://wa.me/59171303516?text=Hola,%20quisiera%20información%20sobre%20Fine%20Wood" class="boton-whatsapp" target="_blank">
+                <span class="icono-whatsapp">📱</span>
+                Escríbenos por WhatsApp
+            </a>
+        </section>
+
+    </main>
+
+    <div class="boton-subir" id="botonSubir">↑</div>
+
+    <footer class="footer">
+        <p>Fine Wood - Todos los derechos reservados 2025</p>
+    </footer>
+
+    <script>
+        // Botón volver arriba
+        const botonSubir = document.getElementById('botonSubir');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                botonSubir.classList.add('visible');
+            } else {
+                botonSubir.classList.remove('visible');
+            }
+        });
+
+        botonSubir.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>
